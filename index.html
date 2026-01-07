@@ -3,452 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>İyi Ki Varsın</title>
+<title>Google</title>
 <style>
-/* --- Mobil Öncelikli Genel Stil --- */
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: #fff5f7;
-    color: #4a4a4a;
-    overflow-x: hidden;
+/* --- Google Minimalist Stil --- */
+body { margin: 0; font-family: arial, sans-serif; background: #fff; color: #202124; overflow-x: hidden; }
+
+/* --- Giriş Ekranı (Home) --- */
+#home-page {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; height: 90vh;
+    transition: opacity 0.5s ease;
 }
+
+.google-logo { width: 272px; max-width: 60%; margin-bottom: 30px; }
+
+.search-box-wrapper { width: 90%; max-width: 584px; position: relative; }
+
+.search-box {
+    width: 100%; padding: 12px 20px; font-size: 16px; border: 1px solid #dfe1e5;
+    border-radius: 24px; outline: none; box-shadow: none; transition: box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.search-box:hover { box-shadow: 0 1px 6px rgba(32,33,36,0.28); }
+
+.instruction-text {
+    margin-bottom: 15px; color: #70757a; font-size: 14px; text-align: center;
+    font-style: italic; animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+.home-buttons button {
+    background: #f8f9fa; border: 1px solid #f8f9fa; color: #3c4043;
+    padding: 10px 16px; margin: 15px 5px; border-radius: 4px; cursor: pointer;
+}
+
+/* --- Sonuç Sayfası (Results) --- */
+#results-page { display: none; }
 
 header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px 10px;
-    background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
-    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    border-bottom: 1px solid #ebebeb; padding: 15px 15px 0 15px;
+    position: sticky; top: 0; background: white; z-index: 100;
 }
 
-h1 {
-    margin: 10px 0;
-    color: white;
-    font-size: 1.5rem;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
-    text-align: center;
+.header-top { display: flex; align-items: center; gap: 15px; }
+.small-logo { width: 92px; cursor: pointer; }
+
+.nav-tabs {
+    display: flex; gap: 15px; margin-top: 15px; font-size: 14px; color: #70757a;
+    overflow-x: auto; white-space: nowrap; padding-bottom: 5px;
 }
 
-/* --- Arama Çubuğu --- */
-.search-container {
-    width: 90%;
-    max-width: 400px;
-    margin-bottom: 15px;
-}
-.search-bar {
-    display: flex;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 5px;
-    border-radius: 30px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-#searchInput {
-    flex: 1;
-    border: none;
-    padding: 10px 15px;
-    outline: none;
-    font-size: 14px;
-    background: transparent;
-}
-.search-button {
-    background: #ff6b81;
-    color: white;
-    border: none;
-    padding: 8px 18px;
-    border-radius: 25px;
-    font-weight: bold;
-}
+.tab { padding: 10px 5px; cursor: pointer; border-bottom: 3px solid transparent; }
+.tab.active { color: #1a73e8; border-bottom: 3px solid #1a73e8; }
 
-/* --- Navigasyon --- */
-.nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    width: 95%;
-}
-.nav button {
-    padding: 12px;
-    border: none;
-    background: white;
-    color: #ff6b81;
-    border-radius: 15px;
-    font-size: 0.9rem;
-    font-weight: bold;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-}
-.nav button.active-btn {
-    background: #ff6b81;
-    color: white;
-}
+/* --- İçerik Alanları --- */
+.content { display: none; padding: 20px; max-width: 600px; margin: 0 auto; }
+.content.active { display: block; }
 
-/* --- İçerik Alanı --- */
-.content {
-    display: none;
-    padding: 20px;
-}
-.content.active {
-    display: block;
-    animation: fadeIn 0.6s ease;
-}
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.gallery img, .gallery video { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; border: 1px solid #dfe1e5; }
 
-/* --- Galeri --- */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-.gallery img, .gallery video {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 20px;
-    border: 4px solid white;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-}
+.reason-box { background: #f8f9fa; border: 1px solid #dfe1e5; border-radius: 12px; padding: 20px; }
+.reason-item { padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.4; animation: slideIn 0.3s ease-out; }
 
-/* --- Bilgi Kutuları --- */
-.info-box {
-    background: white;
-    padding: 25px;
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-.timer-text {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #ff6b81;
-    margin-top: 15px;
-}
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-/* --- 100 Madde Animasyonu --- */
-.reason-item {
-    padding: 10px 0;
-    border-bottom: 1px dashed #ffd1dc;
-    animation: fadeInSlide 0.5s ease forwards;
-}
-@keyframes fadeInSlide {
-    from { opacity: 0; transform: translateX(-10px); }
-    to { opacity: 1; transform: translateX(0); }
-}
+.timer-card { border: 1px solid #dfe1e5; border-radius: 12px; padding: 20px; text-align: center; }
+#timer { font-size: 20px; font-weight: bold; color: #1a73e8; margin: 15px 0; }
 
-/* --- Footer --- */
-footer {
-    text-align: center;
-    padding: 50px 25px;
-    background: #fff5f7;
-}
-.romantic-text {
-    font-style: italic;
-    color: #7a7a7a;
-    font-size: 0.95rem;
-    margin-bottom: 20px;
-}
-#hamide {
-    display: inline-block;
-    color: #ff6b81;
-    font-weight: bold;
-    font-size: 1.6rem;
-    position: relative;
-    cursor: pointer;
-}
-#hamide.active::after {
-    content: '🌸';
-    position: absolute;
-    top: -35px;
-    left: 40%;
-    animation: heartFloat 1.5s forwards;
-}
-@keyframes heartFloat {
-    0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(-60px) scale(2.5); }
-}
+/* --- Footer & Kalp Efekti --- */
+footer { text-align: center; padding: 30px 15px; background: #f2f2f2; margin-top: 40px; }
+#hamide { font-weight: bold; color: #1a73e8; cursor: pointer; position: relative; display: inline-block; }
+.heart { position: absolute; color: #ff4d6d; font-size: 1.5rem; pointer-events: none; animation: float 1s forwards; z-index: 1000; }
+@keyframes float { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(2); opacity: 0; } }
 
-/* --- Fullscreen --- */
-.fullscreen {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.9);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-}
-.fullscreen img, .fullscreen video {
-    max-width: 95%;
-    max-height: 80%;
-}
-
-@media (min-width: 768px) {
-    .nav { grid-template-columns: repeat(4, 1fr); }
-    .gallery { grid-template-columns: repeat(3, 1fr); }
-}
+@media (min-width: 768px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
 
-<header>
-    <h1>Hamide Sima</h1>
-    <div class="search-container">
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Kalbimin sahibi kim?.." onkeypress="handleEnter(event)">
-            <button class="search-button" onclick="search()">Gör</button>
-        </div>
+<div id="home-page">
+    <div class="instruction-text">Dünyanın en güzel kızını bulmama yardımcı olur musun?</div>
+    <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" class="google-logo">
+    <div class="search-box-wrapper">
+        <input type="text" id="homeSearch" class="search-box" readonly onclick="startTyping()" placeholder="Aramak için tıkla...">
     </div>
-    <div class="nav">
-        <button onclick="showContent('photos', this)" class="active-btn">Anılarımız</button>
-        <button onclick="showContent('videos', this)">Gülüşün</button>
-        <button onclick="showContent('news', this)">Neden Sen?</button>
-        <button onclick="showContent('date', this)">Zamanımız</button>
-    </div>
-</header>
-
-<div id="photos" class="content active">
-    <div class="gallery">
-        <img src="1.jpg" onclick="openFull(this)">
-        <img src="2.jpg" onclick="openFull(this)">
-        <img src="3.jpg" onclick="openFull(this)">
-        <img src="4.jpg" onclick="openFull(this)">
-        <img src="5.jpg" onclick="openFull(this)">
-        <img src="6.jpg" onclick="openFull(this)">
-        <img src="7.jpg" onclick="openFull(this)">
-        <img src="8.jpg" onclick="openFull(this)">
-        <img src="9.jpg" onclick="openFull(this)">
+    <div class="home-buttons">
+        <button onclick="startTyping()">Google'da Ara</button>
     </div>
 </div>
 
-<div id="videos" class="content">
-    <div class="gallery">
-        <video src="video1.mp4" muted loop onclick="openFull(this)"></video>
-        <video src="video2.mp4" muted loop onclick="openFull(this)"></video>
-        <video src="video3.mp4" muted loop onclick="openFull(this)"></video>
-    </div>
-</div>
-
-<div id="news" class="content">
-    <div id="starter-area" class="info-box">
-        <h3 style="color:#ff6b81">Neden sen, öğrenmek ister misin? ❤️</h3>
-        <button onclick="startReasons()" class="search-button" style="padding:15px 30px; font-size:1.1rem; margin-top:10px;">Öğrenmek İstiyorum</button>
-    </div>
-
-    <div id="reasons-area" style="display:none;">
-        <div class="info-box" style="position: relative; overflow-y: auto; max-height: 500px;">
-            <div id="reason-counter" style="position: sticky; top: 0; background: white; color: #ff6b81; font-weight: bold; font-size: 1.5rem; padding: 10px; border-bottom: 2px solid #fff5f7;">
-                #0
-            </div>
-            <div id="reason-list" style="padding-top: 20px; text-align: left; font-size: 1rem; color: #555; line-height: 1.8;">
-                </div>
-            <div id="final-message" style="display:none; padding: 30px 10px; color: #ff6b81; font-weight: bold; font-size: 1.3rem; text-align: center;">
-                Her şeyini ayrı ayrı seviyorum sevgilim. 🌸
+<div id="results-page">
+    <header>
+        <div class="header-top">
+            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" class="small-logo" onclick="location.reload()">
+            <div class="search-box-wrapper">
+                <input type="text" class="search-box" value="dünyanın en güzel kızı" readonly>
             </div>
         </div>
-    </div>
-</div>
+        <div class="nav-tabs">
+            <div class="tab active" onclick="switchTab('photos', this)">Görseller</div>
+            <div class="tab" onclick="switchTab('videos', this)">Videolar</div>
+            <div class="tab" onclick="switchTab('news', this)">Haberler</div>
+            <div class="tab" onclick="switchTab('date', this)">Tarih</div>
+        </div>
+    </header>
 
-<div id="date" class="content">
-    <div class="info-box">
-        <h3 style="color:#ff6b81">Gökyüzü Altındaki Yolculuğumuz</h3>
-        <div id="timer" class="timer-text">Hesaplanıyor...</div>
-        <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">Aşkla geçen her saniye...</p>
+    <div id="photos" class="content active">
+        <div class="gallery">
+            <img src="1.jpg"><img src="2.jpg"><img src="3.jpg">
+            <img src="4.jpg"><img src="5.jpg"><img src="6.jpg">
+            <img src="7.jpg"><img src="8.jpg"><img src="9.jpg">
+        </div>
     </div>
-</div>
 
-<div id="fullscreen" class="fullscreen" onclick="closeFull()">
-    <div id="fullscreen-content"></div>
-</div>
-
-<footer>
-    <div class="romantic-text">
-        "Zaman seni bana getirdiğinden beri, dünya benim için çok daha aydınlık."
+    <div id="videos" class="content">
+        <div class="gallery">
+            <video src="video1.mp4" controls></video>
+            <video src="video2.mp4" controls></video>
+            <video src="video3.mp4" controls></video>
+        </div>
     </div>
-    <span id="hamide" onclick="toggleHeart()">Hamide Sima</span>
-</footer>
+
+    <div id="news" class="content">
+        <div class="reason-box">
+            <h3 id="reason-counter">Neden o? Yükleniyor...</h3>
+            <div id="reason-list"></div>
+        </div>
+    </div>
+
+    <div id="date" class="content">
+        <div class="timer-card">
+            <h3>Bizim Hikayemiz</h3>
+            <div id="timer">Yükleniyor...</div>
+            <p style="font-size: 12px; color: #70757a;">16 Haziran 2025'ten bu yana her saniye...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-size: 13px; color: #70757a;">"Binlerce sonuç arasından sadece seni seçtim."</p>
+        <span id="hamide" onclick="spawnHeart(event)">Hamide Sima</span>
+    </footer>
+</div>
 
 <script>
+// --- 100 Madde Verisi ---
 const reasons = [
-    "Sadece kendin olduğun için.",
-    "Bakışlarındaki o derin huzur için.",
-    "Dünyadaki en güzel gülüşe sahip olduğun için.",
-    "Sesindeki o yatıştırıcı ton için.",
-    "Bakışlarınla ruhumu iyileştirebildiğin için.",
-    "Varlığınla hayatımı bir sanat eserine çevirdiğin için.",
-    "Sadece senin yanında 'ben' olabildiğim için.",
-    "Saçlarının kokusunun bana evi anımsatması için.",
-    "En sessiz anlarımızda bile beni anladığın için.",
-    "Kalbinin saflığı yüzüne yansıdığı için.",
-    "Her sabah seninle yeni bir hayata uyanma hayali için.",
-    "Kusurlarını bile en güzel detaylar olarak gördüğüm için.",
-    "Ellerini tuttuğumda tüm dünyanın gürültüsünün kesilmesi için.",
-    "Gülümserken kısılan gözlerin için.",
-    "Bana aşkın bir kelime değil, bir insan olduğunu öğrettiğin için.",
-    "Zerafetinle her ortamı güzelleştirdiğin için.",
-    "Sabrın ve sonsuz anlayışın için.",
-    "Hayallerime eşlik ettiğin, onları paylaştığın için.",
-    "Düştüğümde elimi tutan tek güç olduğun için.",
-    "Bir bakışınla günümü aydınlatabildiğin için.",
-    "Sana dair her detayın zihnime kazınmış olması için.",
-    "Merhametin ve tertemiz kalbin için.",
-    "Yüzündeki her çizginin bir hikaye anlatması için.",
-    "Benimle beraber hayal kurmaktan vazgeçmediğin için.",
-    "Beni dünyanın en şanslı insanı hissettirdiğin için.",
-    "Aramızdaki o tarif edilemez bağ için.",
-    "Bakışlarındaki o masumiyet için.",
-    "Her zorlukta limanım olduğun için.",
-    "Seninle saçmalamanın bile huzur vermesi için.",
-    "Zekanın güzelliğinle yarışması için.",
-    "Gelecek planlarımın başrolü olduğun için.",
-    "Uykulu halindeki o tatlılık için.",
-    "Bana dünyadaki tek erkekmişim gibi hissettirdiğin için.",
-    "Cesaretinle bana her zaman ilham verdiğin için.",
-    "Ellerini tuttuğumda tüm dertlerimi unutturduğun için.",
-    "İlişkimize verdiğin emek ve değer için.",
-    "Beni asla yargılamadan dinlediğin için.",
-    "Saçlarının kokusu ve dokusu için.",
-    "Benimle gurur duyduğunu her fırsatta söylediğin için.",
-    "Kibarlığın ve nazik ruhun için.",
-    "Aramızdaki o kopmaz ve özel bağ için.",
-    "Şakalarınla günümü aydınlattığın için.",
-    "Kaş çatmana asla gönlüm razı olmadığı için.",
-    "Hedeflerine olan bağlılığın ve azmin için.",
-    "Varlığının bana verdiği sonsuz huzur için.",
-    "Fotoğraflardaki o doğal güzelliğin için.",
-    "Hakkındaki en küçük detayları bile unutmadığım için.",
-    "Beni her halimle sahiplendiğin için.",
-    "Seninle konuşmanın ruhuma terapi gibi gelmesi için.",
-    "Verdiğin tüm sözleri tuttuğun için.",
-    "Kusurlarımı bile sevilecek bir şeye dönüştürdüğün için.",
-    "Yanımda olduğunda her şeyin çok daha kolay olması için.",
-    "Empati yeteneğinle beni her zaman anladığın için.",
-    "Bana her zaman korumacı davrandığın için.",
-    "Hayatın zorluklarına karşı dik duruşun için.",
-    "Paylaştığımız tüm o komik hikayeler için.",
-    "Beni her koşulda desteklediğin için.",
-    "Minnettarlığımı göstermekten hiç çekinmediğim için.",
-    "Gözlerindeki o eşsiz parıltı için.",
-    "Beni tamamlayan diğer yarım olduğun için.",
-    "Anlayışlı tavrınla hayatımı kolaylaştırdığın için.",
-    "Merhametli ve şefkat dolu yüreğin için.",
-    "Her gün 'Seni seviyorum' dediğinde kalbimin titremesi için.",
-    "Yaratıcı fikirlerinle beni her zaman şaşırttığın için.",
-    "Benim için endişelenip beni önemsediğin için.",
-    "Seninle paylaştığımız tüm o özel anlar için.",
-    "Zor anlarımda bana yol gösteren tavsiyelerin için.",
-    "Sadakatinle bana güvenli bir liman olduğun için.",
-    "Tatlı huysuzlukların ve inatçılığın için.",
-    "Bana karşı olan bitmek bilmeyen ilgin için.",
-    "Hayallerime benden daha çok inandığın için.",
-    "Kirpiklerinin her kıpırdayışındaki o zerafet için.",
-    "Yanında hiçbir maske takmadan kendim olabildiğim için.",
-    "Sorumluluk bilincinle bana güven verdiğin için.",
-    "Beni kötü olan her şeyden uzak tutmaya çalıştığın için.",
-    "Hafızanda bizimle ilgili her şeyi sakladığın için.",
-    "Bana karşı olan sonsuz sabrın için.",
-    "Sesindeki o neşeli tını için.",
-    "Beraber saçmalamanın en keyifli halini seninle yaşadığım için.",
-    "Alçakgönüllü ve mütevazı karakterin için.",
-    "Her sabah seninle uyanma hayali kurdurduğun için.",
-    "Oyunlardaki o tatlı rekabetçi ruhun için.",
-    "Beni her zaman merak edip kolladığın için.",
-    "Kelimelerle anlatılamayacak kadar güzel bir ruhun olduğu için.",
-    "Beni rahatlatmak için çabaladığın o anlar için.",
-    "İsminin bile kalbimde çiçekler açtırması için.",
-    "Bana karşı hep doğal ve samimi olduğun için.",
-    "Kararlarımı her zaman saygıyla karşıladığın için.",
-    "Seninle geçen her dakikanın bir ömre bedel olması için.",
-    "Hiç gitmeyeceğini bildiğim o güven hissi için.",
-    "Ekrana dudaklarımızı koyup öpüştüğümüz o anlar için.",
-    "Beni her zaman en iyisine teşvik ettiğin için.",
-    "Kalbimin tek sahibi olduğun için.",
-    "Çıkardığın o tatlı ve tuhaf sesler için.",
-    "Bana ayırdığın her bir saniye için.",
-    "Varlığının bu dünyayı daha yaşanılır kıldığı için.",
-    "Birlikte yaşlanma hayalime eşlik ettiğin için.",
-    "Kısacası sen olduğun ve hayatımda olduğun için.",
-    "Seni her şeyden çok sevdiğim için."
+    "Sadece kendin olduğun için.", "Dünyadaki en güzel gülüşe sahip olduğun için.", "Sesindeki o huzur veren tını için.", "Bakışlarındaki o derin anlam için.", "En kötü günümde bile beni güldürebildiğin için.", "Varlığınla hayatımı bir sanat eserine çevirdiğin için.", "Sadece senin yanında tamamen kendim olabildiğim için.", "Saçlarının kokusunun bana huzuru anımsatması için.", "En sessiz anlarımızda bile beni anladığın için.", "Kalbinin saflığı doğrudan yüzüne yansıdığı için.", "Her sabah seninle yeni bir hayata uyanma hayali kurdurduğun için.", "Kusurlarını bile en tatlı detaylar olarak gördüğüm için.", "Ellerini tuttuğumda tüm dünyanın gürültüsünün kesilmesi için.", "Gülümserken kısılan o dünya güzeli gözlerin için.", "Bana aşkın sadece bir kelime değil, bir insan olduğunu öğrettiğin için.", "Zerafetinle her ortamı bir anda güzelleştirdiğin için.", "Sabrın ve bana olan sonsuz anlayışın için.", "Hayallerime ortak olduğun ve onları paylaştığın için.", "Düştüğümde elimi tutan en büyük güç olduğun için.", "Bir tek bakışınla günümü aydınlatabildiğin için.", "Sana dair her küçük detayın zihnime kazınmış olması için.", "Merhametin ve o tertemiz şefkat dolu kalbin için.", "Yüzündeki her çizginin bana ayrı bir hikaye anlatması için.", "Benimle beraber hayal kurmaktan hiç vazgeçmediğin için.", "Beni dünyanın en şanslı insanı gibi hissettirdiğin için.", "Aramızdaki o tarif edilemez ruhsal bağ için.", "Bakışlarındaki o masumiyet ve güven için.", "Her zorlukta sığınabileceğim en güvenli liman olduğun için.", "Seninle saçmalamanın dünyanın en keyifli aktivitesi olması için.", "Zekanın ve mantığının güzelliğinle yarışması için.", "Gelecek planlarımın her zaman başrolünde olduğun için.", "Uykulu halindeki o inanılmaz tatlılık için.", "Bana dünyadaki tek erkekmişim gibi hissettirdiğin için.", "Cesaretinle ve duruşunla bana her zaman ilham verdiğin için.", "Ellerini tuttuğumda tüm dertlerimi bir anda unutturduğun için.", "İlişkimize verdiğin o büyük emek ve değer için.", "Beni asla yargılamadan, kalbinle dinlediğin için.", "Saçlarının dokusu ve her bir teli için.", "Benimle gurur duyduğunu her fırsatta hissettirdiğin için.", "Kibarlığın ve o nazik, ince ruhun için.", "Aramızdaki o kopması imkansız olan özel bağ için.", "Yaptığın küçük şakalarla günümü neşelendirdiğin için.", "Kaşlarını çattığında bile sana kıyamadığım için.", "Hedeflerine olan bağlılığın ve azmin için.", "Varlığının ruhuma verdiği o tarifsiz huzur için.", "Fotoğraflardaki o en doğal ve duru güzelliğin için.", "Hakkındaki en küçük detayları bile bana sevdirdiğin için.", "Beni her halimle ve her hatamla sahiplendiğin için.", "Seninle konuşmanın en etkili terapiden daha iyi gelmesi için.", "Verdiğin tüm sözlerin arkasında dağ gibi durduğun için.", "Kusurlarımı bile sevilecek birer özelliğe dönüştürdüğün için.", "Yanımda olduğunda her zorluğun küçüldüğünü hissettiğim için.", "Empati yeteneğinle beni benden daha iyi anladığın için.", "Bana her zaman korumacı ve sahiplenici davrandığın için.", "Hayatın tüm zorluklarına karşı gösterdiğin o dik duruşun için.", "Sadece ikimizin anladığı o komik anılarımız için.", "Beni her koşulda, her kararımda desteklediğin için.", "Minnettarlığımı göstermekten asla yorulmadığım tek insan olduğun için.", "Gözlerindeki o eşsiz ve parlak ışık için.", "Beni tamamlayan, eksik yanlarımı dolduran diğer yarım olduğun için.", "Anlayışlı tavrınla hayatımı inanılmaz kolaylaştırdığın için.", "Şefkat dolu yüreğinle beni hep ısıttığın için.", "Her 'Seni seviyorum' dediğinde kalbimin hala ilk günkü gibi titremesi için.", "Yaratıcı fikirlerinle beni her zaman şaşırttığın için.", "Benim için endişelenip beni her şeyden çok önemsediğin için.", "Seninle paylaştığımız tüm o gizli ve özel anlar için.", "Zor anlarımda bana yol gösteren o olgun tavsiyelerin için.", "Sadakatinle bana dünyanın en güvenli alanını yarattığın için.", "O tatlı huysuzlukların ve bazen gelen inatçılığın için.", "Bana karşı olan bitmek bilmeyen ilgin ve alakan için.", "Hayallerime benden daha çok inanıp beni yüreklendirdiğin için.", "Kirpiklerinin her hareketindeki o zariflik için.", "Yanında hiçbir maske takmadan, en saf halimle olabildiğim için.", "Sorumluluk bilincinle bana verdiğin o büyük güven hissi için.", "Beni üzecek her şeyden beni uzak tutmaya çalıştığın için.", "Hafızanda bizimle ilgili en küçük anıları bile sakladığın için.", "Bana karşı olan o sabrın ve bitmek bilmeyen hoşgörün için.", "Sesindeki o neşeli ve hayat dolu tını için.", "Birlikte çocuklaşabilmenin en güzel halini seninle yaşadığım için.", "Alçakgönüllü ve her zaman mütevazı olan karakterin için.", "Her sabah seninle uyanma hayalini hayatımın merkezine koyduğun için.", "Oyunlardaki o tatlı ve rekabetçi ruhun için.", "Beni her zaman merak edip, her anımda kolladığın için.", "Kelimelerin yetersiz kaldığı o muazzam ruh güzelliğin için.", "Beni rahatlatmak için çabaladığın o kıymetli anlar için.", "İsminin geçtiği her yerde kalbimde çiçekler açtığı için.", "Bana karşı her zaman açık, doğal ve samimi olduğun için.", "Kararlarımı her zaman saygıyla ve sevgiyle karşıladığın için.", "Seninle geçen tek bir dakikanın bile boşa gitmediği için.", "Hiç gitmeyeceğini bildiğim o sarsılmaz güven duygusu için.", "Görüntülü konuşurken ekrana dudaklarımızı koyduğumuz o masum anlar için.", "Beni her zaman daha iyi bir insan olmaya teşvik ettiğin için.", "Kalbimin tek ve asıl sahibi olduğun için.", "Bazen çıkardığın o çok tatlı ve kendine has sesler için.", "Bana ve aşkımıza ayırdığın her bir saniye için.", "Varlığının bu dünyayı benim için daha katlanılır kıldığı için.", "Birlikte yaşlanma hayalime o güzel gülüşünle eşlik ettiğin için.", "Kısacası sadece 'sen' olduğun ve hayatımda olduğun için.", "Seni her şeyden, herkesten daha çok sevdiğim için.", "Sen benim bu hayattaki en güzel arama sonucumsun sevgilim."
 ];
 
-function showContent(id, btn){
-    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active-btn'));
-    if(btn) btn.classList.add('active-btn');
-    window.scrollTo(0,0);
-}
-
-function startReasons() {
-    document.getElementById('starter-area').style.display = 'none';
-    document.getElementById('reasons-area').style.display = 'block';
-    const listDiv = document.getElementById('reason-list');
-    const counterDiv = document.getElementById('reason-counter');
-    let index = 0;
-    const interval = setInterval(() => {
-        if (index < reasons.length) {
-            const newItem = document.createElement('div');
-            newItem.className = 'reason-item';
-            newItem.innerHTML = `<strong>${index + 1}:</strong> ${reasons[index]}`;
-            listDiv.prepend(newItem);
-            counterDiv.innerText = `#${index + 1}`;
-            index++;
+// --- Otomatik Yazma Fonksiyonu ---
+function startTyping() {
+    const text = "dünyanın en güzel kızı";
+    const input = document.getElementById('homeSearch');
+    let i = 0;
+    input.placeholder = "";
+    
+    const typer = setInterval(() => {
+        if (i < text.length) {
+            input.value += text.charAt(i);
+            i++;
         } else {
-            clearInterval(interval);
-            document.getElementById('final-message').style.display = 'block';
+            clearInterval(typer);
+            setTimeout(showResults, 500);
         }
-    }, 800);
+    }, 100);
 }
 
-function openFull(el){
-    const fs = document.getElementById('fullscreen');
-    const contentBox = document.getElementById('fullscreen-content');
-    contentBox.innerHTML = '';
-    let clone = el.cloneNode();
-    if(el.tagName === 'VIDEO') { clone.controls = true; clone.muted = false; clone.play(); }
-    contentBox.appendChild(clone);
-    fs.style.display = 'flex';
+function showResults() {
+    document.getElementById('home-page').style.opacity = '0';
+    setTimeout(() => {
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('results-page').style.display = 'block';
+        updateTimer();
+    }, 500);
 }
 
-function closeFull(){
-    document.getElementById('fullscreen').style.display = 'none';
-    document.getElementById('fullscreen-content').innerHTML = '';
+// --- Sekme Yönetimi ---
+function switchTab(id, el) {
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    if(id === 'news') startReasons();
 }
 
-function search(){
-    let val = document.getElementById('searchInput').value.toLowerCase();
-    if(val.includes('hamide') || val.includes('sima')){
-        alert('❤️ Ömrümün en güzel hikayesi sensin...');
-        showContent('photos', document.querySelector('.nav button'));
-    } else { alert('Kalbim sadece tek bir ismi tanıyor... ✨'); }
+// --- 100 Madde Animasyonu ---
+let started = false;
+function startReasons() {
+    if(started) return; started = true;
+    const list = document.getElementById('reason-list');
+    const counter = document.getElementById('reason-counter');
+    let i = 0;
+    const interval = setInterval(() => {
+        if(i < reasons.length) {
+            const div = document.createElement('div');
+            div.className = 'reason-item';
+            div.innerHTML = `<strong>#${i+1}</strong> ${reasons[i]}`;
+            list.prepend(div);
+            counter.innerText = `#${i+1} Neden: Aranıyor...`;
+            i++;
+        } else { 
+            clearInterval(interval); 
+            counter.innerHTML = "Her şeyini ayrı ayrı seviyorum sevgilim. ❤️"; 
+        }
+    }, 700);
 }
 
-function handleEnter(e){ if(e.key === 'Enter') search(); }
-
-function toggleHeart(){
-    const h = document.getElementById('hamide');
-    h.classList.add('active');
-    setTimeout(() => h.classList.remove('active'), 1500);
-}
-
-const startDate = new Date('2025-06-16T01:42:00');
+// --- Canlı Zaman Sayacı ---
 function updateTimer(){
-    const diff = new Date() - startDate;
+    const start = new Date('2025-06-16T01:42:00');
+    const diff = new Date() - start;
     const d = Math.floor(diff/86400000);
     const h = Math.floor((diff%86400000)/3600000);
     const m = Math.floor((diff%3600000)/60000);
     const s = Math.floor((diff%60000)/1000);
-    document.getElementById('timer').innerHTML = `${d} Gün <br> ${h} Saat ${m} Dakika ${s} Saniye`;
+    document.getElementById('timer').innerHTML = `${d} Gün ${h} Saat ${m} Dakika ${s} Saniye`;
 }
 setInterval(updateTimer, 1000);
-updateTimer();
+
+// --- Pembe Kalp Efekti ---
+function spawnHeart(e) {
+    const h = document.createElement('span');
+    h.innerHTML = '💖'; h.className = 'heart';
+    h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1000);
+}
 </script>
 </body>
-</html>
+    </html>
+    
